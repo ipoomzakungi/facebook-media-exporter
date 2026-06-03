@@ -6,7 +6,7 @@ const configureWebhook = document.querySelector("#configureWebhook");
 const testVideoButton = document.querySelector("#testVideoButton");
 const targetTabId = Number(new URLSearchParams(location.search).get("tabId"));
 
-const appVersion = "1.2.1";
+const appVersion = "1.2.2";
 const downloadFolder = "My Tool";
 
 closeButton.addEventListener("click", () => {

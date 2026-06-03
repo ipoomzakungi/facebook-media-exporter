@@ -1,5 +1,5 @@
 (() => {
-  const extractorVersion = "2.5.0";
+  const extractorVersion = "2.6.0";
 
   if (window.__postsExporterDemo?.version === extractorVersion) {
     return;
@@ -1380,6 +1380,8 @@
       const scrollTarget = findScrollTarget();
       const beforeScroll = getScrollState(scrollTarget);
       const beforeExtract = postsById.size;
+      const beforeMediaCandidates = accumulatedMediaCandidates.size;
+      const beforeNetworkResources = accumulatedNetworkResources.size;
       const articles = getCandidateArticles();
       const commentLikeArticles = articles.filter(isLikelyCommentArticle).length;
 
@@ -1409,13 +1411,6 @@
         break;
       }
 
-      unchangedRounds = postsById.size === beforeExtract ? unchangedRounds + 1 : 0;
-
-      if (unchangedRounds >= maxUnchangedRounds) {
-        stopReason = "no-new-posts-after-scrolls";
-        break;
-      }
-
       const moved = scrollDown(scrollTarget);
       await sleep(delayMs);
 
@@ -1425,6 +1420,16 @@
 
       const afterScroll = getScrollState(scrollTarget);
       const networkResources = [...accumulatedNetworkResources.values()];
+      const newPosts = postsById.size - beforeExtract;
+      const mediaCandidateDelta = accumulatedMediaCandidates.size - beforeMediaCandidates;
+      const networkResourceDelta = networkResources.length - beforeNetworkResources;
+      const scrollHeightGrew = afterScroll.height > beforeScroll.height + 20;
+      const activityDetected = newPosts > 0
+        || mediaCandidateDelta > 0
+        || networkResourceDelta > 0
+        || scrollHeightGrew;
+
+      unchangedRounds = activityDetected ? 0 : unchangedRounds + 1;
 
       scrollDiagnostics.push({
         round: round + 1,
@@ -1432,8 +1437,11 @@
         commentLikeArticles,
         postsBefore: beforeExtract,
         postsAfter: postsById.size,
+        newPosts,
         mediaCandidates: accumulatedMediaCandidates.size,
+        mediaCandidateDelta,
         networkMediaResources: networkResources.length,
+        networkResourceDelta,
         progressiveNetworkResources: networkResources.filter((resource) => resource.kind === "progressive-file").length,
         primedVideos: primeSummary.videoPlayAttempts,
         primedControls: primeSummary.controlClickAttempts,
@@ -1441,6 +1449,8 @@
         scrollTopBefore: beforeScroll.top,
         scrollTopAfter: afterScroll.top,
         scrollHeight: afterScroll.height,
+        scrollHeightGrew,
+        unchangedRounds,
         moved
       });
       debugRounds.push({
@@ -1454,14 +1464,23 @@
         },
         visibleArticles: articles.length,
         commentLikeArticles,
-        newPosts: postsById.size - beforeExtract,
+        newPosts,
         totalPosts: postsById.size,
         mediaCandidates: accumulatedMediaCandidates.size,
+        mediaCandidateDelta,
         networkMediaResources: networkResources.length,
+        networkResourceDelta,
         progressiveNetworkResources: networkResources.filter((resource) => resource.kind === "progressive-file").length,
+        scrollHeightGrew,
+        unchangedRounds,
         primeSummary,
         sampleArticles: articles.slice(0, 6).map(summarizeArticleForLog)
       });
+
+      if (unchangedRounds >= maxUnchangedRounds) {
+        stopReason = "no-new-content-after-scrolls";
+        break;
+      }
 
       if (!moved && afterScroll.top + afterScroll.clientHeight >= afterScroll.height - 20) {
         stopReason = "bottom-reached";
