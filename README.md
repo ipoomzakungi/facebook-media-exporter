@@ -2,7 +2,7 @@
 
 An unofficial Chrome/Edge extension for exporting Facebook post text and media that your browser is already allowed to access.
 
-It is built for course review and research workflows: scan visible posts, capture browser-level Facebook/fbcdn media requests, save audio-only files for tools like NotebookLM, or save audio plus video streams and merge them with FFmpeg.
+It is built for media archiving workflows: scan visible posts, capture browser-level Facebook/fbcdn media requests, save audio-only files, or save audio plus video streams and merge them with FFmpeg.
 
 ## What It Can Do
 
@@ -35,18 +35,18 @@ Use this only for content you own, have permission to download, or are otherwise
 
 ## Recommended Workflows
 
-### Audio for NotebookLM
+### Audio Only
 
-Use this when you mainly need course audio for summarization.
+Use this when you mainly need audio files.
 
-1. Open the Facebook group or course post.
+1. Open the Facebook page, group, or post.
 2. Keep these enabled:
    - Download media
    - Audio only
    - Auto-play visible videos muted
    - Direct folder save
 3. Click Start.
-4. Upload files from `attachments/` plus `posts.html` to NotebookLM.
+4. Use the files from `attachments/` plus `posts.html` for your own archive or analysis workflow.
 
 ### Full Video Streams
 
