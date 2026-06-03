@@ -6,7 +6,7 @@ const configureWebhook = document.querySelector("#configureWebhook");
 const testVideoButton = document.querySelector("#testVideoButton");
 const targetTabId = Number(new URLSearchParams(location.search).get("tabId"));
 
-const appVersion = "1.2.0";
+const appVersion = "1.2.1";
 const downloadFolder = "My Tool";
 
 closeButton.addEventListener("click", () => {
@@ -172,12 +172,23 @@ startButton.addEventListener("click", async () => {
     payload.meta.menuVersion = appVersion;
     await addBrowserNetworkMediaAttachments(payload, targetTabId, networkCaptureSince);
 
-    if (!payload?.posts?.length) {
+    const hasPosts = Boolean(payload?.posts?.length);
+    const hasCapturedMedia = Boolean(payload?.unmatchedPageMediaAttachments?.length);
+
+    if (!hasPosts && !hasCapturedMedia) {
       await downloadDebugLog(payload, options, exportFolder, exportContext, {
         stage: "no-posts"
       });
       setStatus("No posts found. Saved debug-log.json for analysis.");
       return;
+    }
+
+    if (!hasPosts && hasCapturedMedia) {
+      payload.posts = [];
+      payload.meta.note = [
+        payload.meta.note,
+        "No post cards were detected, but browser-level media requests were captured and exported."
+      ].filter(Boolean).join(" ");
     }
 
     if (options.translateContent) {
