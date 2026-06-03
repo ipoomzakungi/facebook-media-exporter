@@ -1,0 +1,10 @@
+*.zip
+*.crx
+*.pem
+dist/
+build/
+downloads/
+exports/
+*.log
+.DS_Store
+Thumbs.db

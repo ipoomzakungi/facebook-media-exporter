@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Facebook Media Exporter",
+  "description": "Export visible Facebook post text and browser-captured media streams for content you can access.",
+  "version": "1.2.0",
+  "permissions": [
+    "activeTab",
+    "downloads",
+    "scripting",
+    "webRequest"
+  ],
+  "host_permissions": [
+    "https://facebook.com/*",
+    "https://*.facebook.com/*",
+    "https://*.fbcdn.net/*",
+    "https://*.fbsbx.com/*"
+  ],
+  "optional_host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "action": {
+    "default_title": "Open exporter menu"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://facebook.com/*",
+        "https://*.facebook.com/*"
+      ],
+      "js": [
+        "page-button.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

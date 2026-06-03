@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Exporter Menu</title>
+    <link rel="stylesheet" href="menu.css">
+  </head>
+  <body>
+    <main class="window">
+      <header class="titlebar">
+        <div class="brand">
+          <div class="logo" aria-hidden="true">E</div>
+          <div>
+            <strong>Facebook Course Exporter</strong>
+            <span class="version">v1.2.0</span>
+          </div>
+        </div>
+        <div class="account">
+          <button class="icon-button" id="closeButton" type="button" aria-label="Close">x</button>
+        </div>
+      </header>
+
+      <section class="panel options" aria-labelledby="mediaHeading">
+        <h2 id="mediaHeading">Media</h2>
+        <div class="option-grid">
+          <label><input id="includeAttachments" type="checkbox" checked> Download media</label>
+          <label><input id="primeVideos" type="checkbox" checked> Auto-play visible videos muted</label>
+          <label><input id="useFolderPicker" type="checkbox" checked> Direct folder save</label>
+        </div>
+        <div class="mode-row" role="radiogroup" aria-label="Media mode">
+          <label><input type="radio" name="mediaMode" value="audio" checked> Audio only</label>
+          <label><input type="radio" name="mediaMode" value="av"> Audio + video streams</label>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="quantityHeading">
+        <h2 id="quantityHeading">Scan</h2>
+        <div class="radio-row">
+          <label><input type="radio" name="fetchMode" value="all" checked> Fetch all loaded course posts</label>
+          <label><input type="radio" name="fetchMode" value="posts"> Stop after</label>
+          <input id="postsCount" class="count-input" type="number" min="1" max="500" value="25" disabled aria-label="Posts count">
+          <span>posts</span>
+          <label class="delay">
+            <span>Scroll delay</span>
+            <input id="requestDelay" type="number" min="0" step="0.1" value="0.0">
+            <span>seconds</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel options" aria-labelledby="outputHeading">
+        <h2 id="outputHeading">Output</h2>
+        <div class="option-grid">
+          <label><input id="saveJson" type="checkbox" checked> Save JSON</label>
+          <label><input id="genHtml" type="checkbox" checked> Save HTML</label>
+          <label><input id="includeComments" type="checkbox"> Expanded comments only</label>
+        </div>
+        <details class="advanced">
+          <summary>Advanced</summary>
+          <div class="option-grid">
+            <label><input id="pureHtml" type="checkbox"> Plain HTML</label>
+            <label><input id="translateContent" type="checkbox"> Translate placeholder</label>
+            <label><input id="useWebhook" type="checkbox"> Webhook</label>
+            <a id="configureWebhook" href="#">Configure webhook</a>
+          </div>
+        </details>
+      </section>
+
+      <footer class="footer">
+        <div class="footer-copy">
+          <p>Files save to the selected folder, or Downloads/My Tool as fallback.</p>
+          <p id="statusText" class="status">Ready. Play a course video or scan the group, then press Start.</p>
+        </div>
+        <nav>
+          <button class="link-button" id="testVideoButton" type="button">Test video</button>
+        </nav>
+        <button class="primary" id="startButton" type="button">Start</button>
+      </footer>
+    </main>
+    <script src="menu.js"></script>
+  </body>
+</html>
